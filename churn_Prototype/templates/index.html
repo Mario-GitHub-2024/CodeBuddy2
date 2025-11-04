@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header text-center">
+                <h1 class="mb-0"><i class="fas fa-chart-line me-2"></i>Customer Churn Prediction</h1>
+                <p class="mb-0 mt-2">Upload your customer data to predict which customers are most likely to churn</p>
+            </div>
+            <div class="card-body">
+                <div class="upload-area">
+                    <i class="fas fa-cloud-upload-alt fa-3x mb-3 text-primary"></i>
+                    <h4>Upload Your Customer Data</h4>
+                    <p class="text-muted">Supported format: CSV files with customer information</p>
+                    
+                    <form method="POST" action="{{ url_for('upload_file') }}" enctype="multipart/form-data" class="mt-4">
+                        <div class="mb-3">
+                            <input type="file" class="form-control" name="file" accept=".csv" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-upload me-2"></i>Upload & Predict
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="mt-5">
+                    <h5><i class="fas fa-info-circle me-2"></i>Expected Data Format</h5>
+                    <div class="alert alert-info">
+                        <p><strong>Your CSV file should include the following columns (or similar):</strong></p>
+                        <ul class="mb-0">
+                            <li><code>state</code> - Customer's state</li>
+                            <li><code>account_length</code> - Account duration in days</li>
+                            <li><code>area_code</code> - Area code</li>
+                            <li><code>international_plan</code> - Yes/No</li>
+                            <li><code>voice_mail_plan</code> - Yes/No</li>
+                            <li><code>number_vmail_messages</code> - Number of voicemail messages</li>
+                            <li><code>total_day_minutes</code> - Daytime minutes used</li>
+                            <li><code>total_day_calls</code> - Daytime calls made</li>
+                            <li><code>total_day_charge</code> - Daytime charges</li>
+                            <li><code>total_eve_minutes</code> - Evening minutes used</li>
+                            <li><code>total_eve_calls</code> - Evening calls made</li>
+                            <li><code>total_eve_charge</code> - Evening charges</li>
+                            <li><code>total_night_minutes</code> - Night minutes used</li>
+                            <li><code>total_night_calls</code> - Night calls made</li>
+                            <li><code>total_night_charge</code> - Night charges</li>
+                            <li><code>total_intl_minutes</code> - International minutes used</li>
+                            <li><code>total_intl_calls</code> - International calls made</li>
+                            <li><code>total_intl_charge</code> - International charges</li>
+                            <li><code>number_customer_service_calls</code> - Customer service calls</li>
+                        </ul>
+                        <p class="mt-2 mb-0"><em>Note: The churn column is optional for prediction. If included, it will be used for validation.</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
